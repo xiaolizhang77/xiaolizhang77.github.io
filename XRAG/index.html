@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://xiaolizhang77.github.io/XRAG/assets/framework.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="assets/logo.png" />
-    <link rel="stylesheet" href="assets/site.css?v=ac64c075b1b7" />
+    <link rel="stylesheet" href="assets/site.css?v=xrag-presentation-3" />
     <script src="assets/site.js" defer></script>
   </head>
   <body>
@@ -92,7 +92,26 @@
         </p>
       </section>
 
-      <section class="overview section-tint" id="overview" aria-labelledby="overview-title">
+      <section class="section section-tint" id="presentation" aria-labelledby="presentation-title">
+        <div class="content">
+          <p class="eyebrow" id="presentation-title">00 / ICDE 2026</p>
+          <video
+            class="presentation-video"
+            controls
+            playsinline
+            preload="none"
+            poster="assets/presentation-poster.jpg"
+            width="1920"
+            height="1080"
+            aria-label="XRAG ICDE 2026 presentation video"
+          >
+            <source src="XRAG_ICDE_Presentation.mp4" type="video/mp4" />
+            <p>Your browser does not support embedded video. <a href="XRAG_ICDE_Presentation.mp4">Download the presentation video</a>.</p>
+          </video>
+        </div>
+      </section>
+
+      <section class="overview" id="overview" aria-labelledby="overview-title">
         <div class="content">
           <p class="eyebrow">01 / The idea</p>
           <h2 id="overview-title">Make RAG performance explainable.</h2>
@@ -138,83 +157,85 @@
         </div>
       </section>
 
-      <section class="content section" id="method" aria-labelledby="method-title">
-        <p class="eyebrow">02 / The framework</p>
-        <h2 id="method-title">Open up the RAG pipeline.</h2>
-        <p class="section-lead">
-          A final answer score cannot tell you whether the bottleneck lies in retrieval, context processing, or generation. XRAG makes each stage
-          available for controlled comparison.
-        </p>
-        <figure class="wide-figure xrag-framework">
-          <a
-            class="figure-link"
-            href="assets/framework.png"
-            data-zoom
-            data-caption="XRAG framework: unified datasets support four component stages, five orchestrators, and three families of evaluators."
-          >
-            <span class="xrag-framework-crop">
-              <img
-                src="assets/framework.png"
-                alt="XRAG framework: unified datasets support four component stages, five orchestrators, and three families of evaluators."
-                width="2400"
-                height="1350"
-                loading="lazy"
-              />
-            </span>
-          </a>
-        </figure>
-        <div class="method-steps xrag-stages">
-          <article>
-            <span class="step-number">01</span>
-            <h3>Pre-retrieval</h3>
-            <p class="method-acronym">Prepare the query</p>
-            <p>Examine query transformations such as Step-back Prompting and HyDE before searching the corpus.</p>
-          </article>
-          <article>
-            <span class="step-number">02</span>
-            <h3>Retrieval</h3>
-            <p class="method-acronym">Find the evidence</p>
-            <p>Compare BGE and JINA retrievers with methods such as reciprocal rank fusion and sentence-window retrieval.</p>
-          </article>
-          <article>
-            <span class="step-number">03</span>
-            <h3>Post-retrieval</h3>
-            <p class="method-acronym">Refine the context</p>
-            <p>Assess BGE and JINA rerankers to prioritize useful evidence before it reaches the generator.</p>
-          </article>
-          <article>
-            <span class="step-number">04</span>
-            <h3>Generation</h3>
-            <p class="method-acronym">Produce the answer</p>
-            <p>Evaluate open and closed LLMs through local deployment and API-based generation interfaces.</p>
-          </article>
-        </div>
-        <div class="xrag-subsection">
-          <p class="eyebrow">From modules to agentic workflows</p>
-          <h3>Five ways to connect the components.</h3>
+      <section class="section section-tint" id="method" aria-labelledby="method-title">
+        <div class="content">
+          <p class="eyebrow">02 / The framework</p>
+          <h2 id="method-title">Open up the RAG pipeline.</h2>
           <p class="section-lead">
-            Orchestrators control the flow of retrieval and generation: run a sequence, select a branch, iterate, combine parallel results, or mix
-            these strategies.
+            A final answer score cannot tell you whether the bottleneck lies in retrieval, context processing, or generation. XRAG makes each stage
+            available for controlled comparison.
           </p>
-          <figure class="wide-figure">
+          <figure class="wide-figure xrag-framework">
             <a
               class="figure-link"
-              href="assets/orchestrators.png"
+              href="assets/framework.png"
               data-zoom
-              data-caption="Five XRAG orchestrators: sequential, conditional, iterative, parallel, and hybrid retrieval-augmented generation workflows."
-              ><img
-                src="assets/orchestrators.png"
-                alt="Five XRAG orchestrators: sequential, conditional, iterative, parallel, and hybrid retrieval-augmented generation workflows."
-                width="2400"
-                height="1001"
-                loading="lazy"
-            /></a>
-            <figcaption>Figure 3: orchestration logic for agentic RAG.</figcaption>
+              data-caption="XRAG framework: unified datasets support four component stages, five orchestrators, and three families of evaluators."
+            >
+              <span class="xrag-framework-crop">
+                <img
+                  src="assets/framework.png"
+                  alt="XRAG framework: unified datasets support four component stages, five orchestrators, and three families of evaluators."
+                  width="2400"
+                  height="1350"
+                  loading="lazy"
+                />
+              </span>
+            </a>
           </figure>
+          <div class="method-steps xrag-stages">
+            <article>
+              <span class="step-number">01</span>
+              <h3>Pre-retrieval</h3>
+              <p class="method-acronym">Prepare the query</p>
+              <p>Examine query transformations such as Step-back Prompting and HyDE before searching the corpus.</p>
+            </article>
+            <article>
+              <span class="step-number">02</span>
+              <h3>Retrieval</h3>
+              <p class="method-acronym">Find the evidence</p>
+              <p>Compare BGE and JINA retrievers with methods such as reciprocal rank fusion and sentence-window retrieval.</p>
+            </article>
+            <article>
+              <span class="step-number">03</span>
+              <h3>Post-retrieval</h3>
+              <p class="method-acronym">Refine the context</p>
+              <p>Assess BGE and JINA rerankers to prioritize useful evidence before it reaches the generator.</p>
+            </article>
+            <article>
+              <span class="step-number">04</span>
+              <h3>Generation</h3>
+              <p class="method-acronym">Produce the answer</p>
+              <p>Evaluate open and closed LLMs through local deployment and API-based generation interfaces.</p>
+            </article>
+          </div>
+          <div class="xrag-subsection">
+            <p class="eyebrow">From modules to agentic workflows</p>
+            <h3>Five ways to connect the components.</h3>
+            <p class="section-lead">
+              Orchestrators control the flow of retrieval and generation: run a sequence, select a branch, iterate, combine parallel results, or mix
+              these strategies.
+            </p>
+            <figure class="wide-figure">
+              <a
+                class="figure-link"
+                href="assets/orchestrators.png"
+                data-zoom
+                data-caption="Five XRAG orchestrators: sequential, conditional, iterative, parallel, and hybrid retrieval-augmented generation workflows."
+                ><img
+                  src="assets/orchestrators.png"
+                  alt="Five XRAG orchestrators: sequential, conditional, iterative, parallel, and hybrid retrieval-augmented generation workflows."
+                  width="2400"
+                  height="1001"
+                  loading="lazy"
+              /></a>
+              <figcaption>Figure 3: orchestration logic for agentic RAG.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="section section-tint" id="results" aria-labelledby="results-title">
+      <section class="section" id="results" aria-labelledby="results-title">
         <div class="content">
           <p class="eyebrow">03 / The evidence</p>
           <h2 id="results-title">Compare the workflow, then examine the failure.</h2>
@@ -398,41 +419,44 @@
         </div>
       </section>
 
-      <section class="content section" id="toolkit" aria-labelledby="toolkit-title">
-        <p class="eyebrow">04 / The open-source toolkit</p>
-        <h2 id="toolkit-title">From a benchmark to your own experiments.</h2>
-        <div class="xrag-toolkit">
-          <div>
-            <p class="section-lead">
-              Configure the data, choose the components, and inspect the results through XRAG’s command-line tools and Web UI.
-            </p>
-            <ol class="xrag-workflow">
-              <li>
-                <strong>Prepare a unified dataset.</strong><span>Connect queries, retrieved contexts, reference contexts, and expected answers.</span>
-              </li>
-              <li><strong>Compose a pipeline.</strong><span>Select the retriever, post-processor, generator, and workflow.</span></li>
-              <li><strong>Inspect both ends.</strong><span>Evaluate retrieval quality alongside answer quality and semantic consistency.</span></li>
-            </ol>
-            <div class="xrag-toolkit-links">
-              <a class="button primary" href="https://github.com/DocAILab/XRAG" target="_blank" rel="noopener">Explore the code ↗</a
-              ><a class="button" href="https://docailab.github.io/XRAG/" target="_blank" rel="noopener">Documentation ↗</a>
+      <section class="section section-tint" id="toolkit" aria-labelledby="toolkit-title">
+        <div class="content">
+          <p class="eyebrow">04 / The open-source toolkit</p>
+          <h2 id="toolkit-title">From a benchmark to your own experiments.</h2>
+          <div class="xrag-toolkit">
+            <div>
+              <p class="section-lead">
+                Configure the data, choose the components, and inspect the results through XRAG’s command-line tools and Web UI.
+              </p>
+              <ol class="xrag-workflow">
+                <li>
+                  <strong>Prepare a unified dataset.</strong
+                  ><span>Connect queries, retrieved contexts, reference contexts, and expected answers.</span>
+                </li>
+                <li><strong>Compose a pipeline.</strong><span>Select the retriever, post-processor, generator, and workflow.</span></li>
+                <li><strong>Inspect both ends.</strong><span>Evaluate retrieval quality alongside answer quality and semantic consistency.</span></li>
+              </ol>
+              <div class="xrag-toolkit-links">
+                <a class="button primary" href="https://github.com/DocAILab/XRAG" target="_blank" rel="noopener">Explore the code ↗</a
+                ><a class="button" href="https://docailab.github.io/XRAG/" target="_blank" rel="noopener">Documentation ↗</a>
+              </div>
             </div>
+            <figure class="xrag-ui-figure">
+              <a
+                class="figure-link"
+                href="assets/webui.png"
+                data-zoom
+                data-caption="XRAG Web UI from the paper: dataset and model configuration, retrieval setup, interactive generation, and evaluation."
+                ><img
+                  src="assets/webui.png"
+                  alt="XRAG Web UI from the paper: dataset and model configuration, retrieval setup, interactive generation, and evaluation."
+                  width="2880"
+                  height="2442"
+                  loading="lazy"
+              /></a>
+              <figcaption>Figure 2: the XRAG interface presented in the paper.</figcaption>
+            </figure>
           </div>
-          <figure class="xrag-ui-figure">
-            <a
-              class="figure-link"
-              href="assets/webui.png"
-              data-zoom
-              data-caption="XRAG Web UI from the paper: dataset and model configuration, retrieval setup, interactive generation, and evaluation."
-              ><img
-                src="assets/webui.png"
-                alt="XRAG Web UI from the paper: dataset and model configuration, retrieval setup, interactive generation, and evaluation."
-                width="2880"
-                height="2442"
-                loading="lazy"
-            /></a>
-            <figcaption>Figure 2: the XRAG interface presented in the paper.</figcaption>
-          </figure>
         </div>
       </section>
 
