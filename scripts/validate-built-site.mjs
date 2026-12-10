@@ -72,7 +72,7 @@ const stylesheets = new Set();
 for (const file of published) {
   if (extname(file) === ".html") {
     const html = openingTags(readFileSync(resolve(directory, file), "utf8"));
-    for (const match of html.matchAll(/\s(?:href|src)\s*=\s*["']([^"']*)["']/gi)) {
+    for (const match of html.matchAll(/\s(?:href|src|poster)\s*=\s*["']([^"']*)["']/gi)) {
       const target = checkReference(file, match[1]);
       if (target && extname(target) === ".css") stylesheets.add(target);
     }
